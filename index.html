@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Summit Law Firm — Website Project Proposal & Terms</title>
+<link href="https://fonts.googleapis.com/css2?family=Times+New+Roman&family=Calibri:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Calibri', 'Segoe UI', sans-serif;
+    background: #e8e8e8;
+    color: #1a1a1a;
+    font-size: 11pt;
+    line-height: 1.6;
+  }
+
+  /* ── TOOLBAR ── */
+  .toolbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: #2c3e50;
+    padding: 10px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+  .toolbar-title {
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .toolbar-title span { color: #f0b429; }
+  .toolbar-btns { display: flex; gap: 10px; }
+  .tb-btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Calibri', sans-serif;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tb-btn-gold { background: #f0b429; color: #1a1a1a; }
+  .tb-btn-gold:hover { background: #d4a017; }
+  .tb-btn-white { background: white; color: #2c3e50; }
+  .tb-btn-white:hover { background: #f0f0f0; }
+
+  /* ── DOCUMENT WRAPPER ── */
+  .doc-wrapper {
+    max-width: 860px;
+    margin: 70px auto 40px;
+    background: white;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    min-height: 1100px;
+    background: linear-gradient(160deg, #0A1628 0%, #112240 55%, #1a3a5c 100%);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(184,150,46,0.12);
+    top: -100px; right: -100px;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    width: 350px; height: 350px;
+    border-radius: 50%;
+    border: 1px solid rgba(184,150,46,0.08);
+    top: -50px; right: -50px;
+  }
+  .cover-top { padding: 60px 70px 0; }
+  .cover-logo { display: flex; align-items: center; gap: 16px; }
+  .cover-logo-icon {
+    width: 56px; height: 56px;
+    background: rgba(184,150,46,0.15);
+    border: 1px solid rgba(184,150,46,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #B8962E;
+    font-size: 22px;
+  }
+  .cover-logo-text h2 {
+    font-family: 'Times New Roman', serif;
+    font-size: 22px;
+    color: white;
+    letter-spacing: 2px;
+    font-weight: 700;
+  }
+  .cover-logo-text p {
+    font-size: 10px;
+    color: #B8962E;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .cover-divider {
+    width: 60px;
+    height: 2px;
+    background: #B8962E;
+    margin: 50px 70px 0;
+  }
+  .cover-main { padding: 40px 70px; flex: 1; }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(184,150,46,0.15);
+    border: 1px solid rgba(184,150,46,0.35);
+    color: #B8962E;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 3px;
+    margin-bottom: 30px;
+    font-weight: 600;
+  }
+  .cover-main h1 {
+    font-family: 'Times New Roman', serif;
+    font-size: 46px;
+    color: white;
+    line-height: 1.15;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .cover-main h1 span { color: #B8962E; }
+  .cover-main .sub-title {
+    font-size: 20px;
+    color: rgba(255,255,255,0.55);
+    font-family: 'Times New Roman', serif;
+    font-weight: 400;
+    margin-bottom: 50px;
+  }
+  .cover-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    overflow: hidden;
+    max-width: 480px;
+  }
+  .cover-info-item {
+    padding: 18px 22px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .cover-info-item:nth-child(2n) { border-right: none; }
+  .cover-info-item:nth-last-child(-n+2) { border-bottom: none; }
+  .cover-info-item label {
+    display: block;
+    font-size: 8.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #B8962E;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .cover-info-item p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+  }
+  .cover-bottom {
+    padding: 30px 70px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cover-bottom p { font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 0.5px; }
+  .confidential-tag {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(184,150,46,0.6);
+    border: 1px solid rgba(184,150,46,0.2);
+    padding: 5px 12px;
+    border-radius: 2px;
+  }
+
+  /* ── DOCUMENT PAGES ── */
+  .doc-page {
+    padding: 70px 80px;
+    min-height: 1000px;
+    border-top: 1px solid #e8e8e8;
+    position: relative;
+  }
+  .doc-page + .doc-page { border-top: 8px solid #f0f0f0; }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #0A1628;
+    margin-bottom: 40px;
+  }
+  .page-header-left h3 {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #B8962E;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .page-header-left p { font-size: 9px; color: #999; letter-spacing: 0.5px; }
+  .page-header-right {
+    font-size: 9px;
+    color: #999;
+    text-align: right;
+    letter-spacing: 0.5px;
+  }
+  .page-num {
+    display: inline-block;
+    background: #0A1628;
+    color: #B8962E;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 26px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-left: 8px;
+  }
+
+  /* ── HEADINGS ── */
+  .section-heading {
+    font-family: 'Times New Roman', serif;
+    font-size: 26px;
+    color: #0A1628;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .heading-line {
+    width: 50px;
+    height: 3px;
+    background: #B8962E;
+    margin-bottom: 28px;
+  }
+  h3.sub-heading {
+    font-size: 13px;
+    color: #0A1628;
+    font-weight: 700;
+    margin: 28px 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-family: 'Calibri', sans-serif;
+  }
+  h4.item-heading {
+    font-size: 11.5px;
+    color: #0A1628;
+    font-weight: 700;
+    margin: 18px 0 6px;
+  }
+
+  /* ── BODY TEXT ── */
+  p.body-text {
+    font-size: 11pt;
+    color: #333;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  p.body-text strong { color: #0A1628; }
+
+  /* ── TABLES ── */
+  .doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0 30px;
+    font-size: 10.5pt;
+  }
+  .doc-table thead tr {
+    background: #0A1628;
+    color: white;
+  }
+  .doc-table thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  .doc-table tbody tr { border-bottom: 1px solid #eee; }
+  .doc-table tbody tr:nth-child(even) { background: #f9f7f3; }
+  .doc-table tbody tr:hover { background: #fff8e7; }
+  .doc-table tbody td {
+    padding: 12px 16px;
+    color: #333;
+    vertical-align: top;
+  }
+  .doc-table tbody td:first-child { font-weight: 600; color: #0A1628; }
+  .gold-text { color: #B8962E; font-weight: 700; }
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .tag-green { background: #e8f8f0; color: #27ae60; }
+  .tag-navy { background: #e8ecf5; color: #0A1628; }
+  .tag-gold { background: #fef9ec; color: #B8962E; border: 1px solid #f0d98a; }
+
+  /* ── INFO BOXES ── */
+  .info-box {
+    border-left: 4px solid #B8962E;
+    background: #fef9ec;
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .info-box p { margin: 0; font-size: 10.5pt; color: #555; line-height: 1.7; }
+  .info-box strong { color: #0A1628; }
+  .warning-box {
+    border-left: 4px solid #e74c3c;
+    background: #fef5f5;
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .warning-box p { margin: 0; font-size: 10.5pt; color: #555; line-height: 1.7; }
+
+  /* ── NUMBERED LIST ── */
+  .doc-ol {
+    padding-left: 22px;
+    margin: 10px 0 18px;
+  }
+  .doc-ol li {
+    font-size: 11pt;
+    color: #333;
+    line-height: 1.8;
+    margin-bottom: 8px;
+    padding-left: 6px;
+  }
+  .doc-ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 18px;
+  }
+  .doc-ul li {
+    font-size: 11pt;
+    color: #333;
+    line-height: 1.8;
+    margin-bottom: 8px;
+    padding-left: 20px;
+    position: relative;
+  }
+  .doc-ul li::before {
+    content: '▸';
+    color: #B8962E;
+    position: absolute;
+    left: 0;
+    font-size: 10px;
+    top: 3px;
+  }
+
+  /* ── SIGNATURE BLOCK ── */
+  .sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+  }
+  .sig-block { }
+  .sig-block h4 {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #B8962E;
+    font-weight: 700;
+    margin-bottom: 60px;
+  }
+  .sig-line {
+    border-top: 1.5px solid #0A1628;
+    padding-top: 8px;
+  }
+  .sig-line p { font-size: 10pt; color: #0A1628; font-weight: 600; }
+  .sig-line span { font-size: 9.5pt; color: #888; }
+  .sig-date-line {
+    border-top: 1px solid #ccc;
+    padding-top: 8px;
+    margin-top: 24px;
+  }
+  .sig-date-line p { font-size: 10pt; color: #888; }
+
+  /* ── HIGHLIGHT ROW ── */
+  .highlight-row {
+    background: #0A1628 !important;
+    color: white !important;
+  }
+  .highlight-row td { color: white !important; font-weight: 700 !important; }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    padding: 20px 80px;
+    background: #0A1628;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .doc-footer p { font-size: 9px; color: rgba(255,255,255,0.4); letter-spacing: 0.5px; }
+  .doc-footer span { color: #B8962E; }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; }
+    .toolbar { display: none; }
+    .doc-wrapper { margin: 0; box-shadow: none; max-width: 100%; }
+    .doc-page { padding: 50px 60px; }
+    .cover { min-height: auto; page-break-after: always; }
+    .doc-page { page-break-before: auto; }
+  }
+
+  @media (max-width: 700px) {
+    .doc-page { padding: 40px 24px; }
+    .cover-main { padding: 30px 24px; }
+    .cover-top { padding: 40px 24px 0; }
+    .cover-divider { margin: 40px 24px 0; }
+    .cover-bottom { padding: 20px 24px; flex-direction: column; gap: 10px; }
+    .cover-main h1 { font-size: 30px; }
+    .sig-grid { grid-template-columns: 1fr; }
+    .toolbar-title { font-size: 11px; }
+    .cover-info-grid { grid-template-columns: 1fr; }
+    .toolbar-btns .tb-btn span { display: none; }
+    .doc-footer { padding: 16px 24px; flex-direction: column; gap: 6px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── TOOLBAR ── -->
+<div class="toolbar">
+  <div class="toolbar-title">📄 <span>Summit Law Firm</span> — Website Project Proposal & Terms</div>
+  <div class="toolbar-btns">
+    <button class="tb-btn tb-btn-white" onclick="window.print()">
+      🖨️ <span>Print / Save as PDF</span>
+    </button>
+    <button class="tb-btn tb-btn-gold" onclick="downloadDoc()">
+      ⬇️ <span>Download Word Doc</span>
+    </button>
+  </div>
+</div>
+
+<!-- ── DOCUMENT WRAPPER ── -->
+<div class="doc-wrapper" id="docContent">
+
+  <!-- ══════════ COVER PAGE ══════════ -->
+  <div class="cover">
+    <div class="cover-top">
+      <div class="cover-logo">
+        <div class="cover-logo-icon">⚖</div>
+        <div class="cover-logo-text">
+          <h2>SUMMIT LAW FIRM</h2>
+          <p>Solicitors · Barristers · Legal Consultants · Abuja, Nigeria</p>
+        </div>
+      </div>
+    </div>
+    <div class="cover-divider"></div>
+    <div class="cover-main">
+      <div class="cover-badge">Official Client Document</div>
+      <h1>Website Development<br/><span>Proposal</span></h1>
+      <p class="sub-title">& Terms and Conditions of Engagement</p>
+      <div class="cover-info-grid">
+        <div class="cover-info-item">
+          <label>Prepared For</label>
+          <p>Summit Law Firm</p>
+        </div>
+        <div class="cover-info-item">
+          <label>Client Location</label>
+          <p>Abuja, FCT, Nigeria</p>
+        </div>
+        <div class="cover-info-item">
+          <label>Document Date</label>
+          <p>April 2025</p>
+        </div>
+        <div class="cover-info-item">
+          <label>Document Ref.</label>
+          <p>SLF-WEB-2025-001</p>
+        </div>
+        <div class="cover-info-item">
+          <label>Prepared By</label>
+          <p>[Your Name / Agency Name]</p>
+        </div>
+        <div class="cover-info-item">
+          <label>Version</label>
+          <p>Version 1.0 — Final Draft</p>
+        </div>
+      </div>
+    </div>
+    <div class="cover-bottom">
+      <p>© 2025 [Your Agency Name]. All Rights Reserved.</p>
+      <div class="confidential-tag">CONFIDENTIAL</div>
+    </div>
+  </div>
+
+  <!-- ══════════ PAGE 1: TABLE OF CONTENTS ══════════ -->
+  <div class="doc-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h3>Summit Law Firm — Website Proposal</h3>
+        <p>Document Ref: SLF-WEB-2025-001</p>
+      </div>
+      <div class="page-header-right">
+        Table of Contents <span class="page-num">1</span>
+      </div>
+    </div>
+
+    <h2 class="section-heading">Table of Contents</h2>
+    <div class="heading-line"></div>
+
+    <table class="doc-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Section</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Executive Summary</td><td>Overview of the proposed engagement</td></tr>
+        <tr><td>2</td><td>About the Service Provider</td><td>Who we are and what we do</td></tr>
+        <tr><td>3</td><td>Project Understanding</td><td>Our interpretation of Summit Law's needs</td></tr>
+        <tr><td>4</td><td>Scope of Work</td><td>Full list of deliverables and features</td></tr>
+        <tr><td>5</td><td>Project Timeline</td><td>Phase-by-phase delivery schedule</td></tr>
+        <tr><td>6</td><td>Investment & Pricing</td><td>Costs, packages, and payment structure</td></tr>
+        <tr><td>7</td><td>Client Responsibilities</td><td>What we need from the client</td></tr>
+        <tr><td>8</td><td>Terms & Conditions</td><td>Full legal terms governing this project</td></tr>
+        <tr><td>9</td><td>Intellectual Property</td><td>Ownership rights post-completion</td></tr>
+        <tr><td>10</td><td>Confidentiality</td><td>Data and information protection clause</td></tr>
+        <tr><td>11</td><td>Warranty & Support</td><td>Post-launch support policy</td></tr>
+        <tr><td>12</td><td>Dispute Resolution</td><td>How conflicts will be handled</td></tr>
+        <tr><td>13</td><td>Acceptance & Signatures</td><td>Formal sign-off and agreement page</td></tr>
+      </tbody>
+    </table>
+
+    <div class="info-box">
+      <p><strong>Note:</strong> This document constitutes a formal binding agreement upon signing by both parties. Please read all sections carefully before signing. If you require any clarification, kindly contact us before executing the agreement.</p>
+    </div>
+  </div>
+
+  <!-- ══════════ PAGE 2: EXECUTIVE SUMMARY ══════════ -->
+  <div class="doc-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h3>Summit Law Firm — Website Proposal</h3>
+        <p>Document Ref: SLF-WEB-2025-001</p>
+      </div>
+      <div class="page-header-right">
+        Section 1 — Executive Summary <span class="page-num">2</span>
+      </div>
+    </div>
+
+    <h2 class="section-heading">1. Executive Summary</h2>
+    <div class="heading-line"></div>
+
+    <p class="body-text">This document constitutes a formal <strong>Website Development Proposal and Terms of Engagement</strong> submitted to <strong>Summit Law Firm</strong>, a premier law firm of solicitors, barristers, and legal consultants based in the Federal Capital Territory of Nigeria, Abuja.</p>
+
+    <p class="body-text">The purpose of this proposal is to outline the complete scope, timeline, investment, and binding terms and conditions governing the design, development, and delivery of a professional, multi-page website for Summit Law Firm.</p>
+
+    <p class="body-text">Following a review of the firm's current digital presence and an understanding of its professional standing, we are confident in our ability to deliver a website that:</p>
+
+    <ul class="doc-ul">
+      <li>Establishes a commanding and credible digital presence for Summit Law Firm</li>
+      <li>Reflects the firm's identity, values, and professional stature</li>
+      <li>Attracts and converts potential clients across Nigeria and beyond</li>
+      <li>Is mobile-responsive, fast-loading, and SEO-ready</li>
+      <li>Is fully editable by the firm's staff without technical knowledge</li>
+    </ul>
+
+    <div class="info-box">
+      <p><strong>Our Commitment:</strong> We are committed to delivering a world-class digital product on time, within budget, and to the complete satisfaction of Summit Law Firm. Our team will remain available throughout the project and provide post-launch support as specified herein.</p>
+    </div>
+
+    <h3 class="sub-heading">Key Project Highlights</h3>
+    <table class="doc-table">
+      <thead>
+        <tr><th>Item</th><th>Detail</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Project Type</td><td>Professional Law Firm Website (Multi-Page)</td></tr>
+        <tr><td>Number of Pages</td><td>6 Core Pages + Additional Sections</td></tr>
+        <tr><td>Platform</td><td>WordPress (Recommended) / Custom HTML</td></tr>
+        <tr><td>Delivery Timeline</td><td>6–7 Weeks from Commencement</td></tr>
+        <tr><td>Revision Rounds</td><td>3 Rounds Included</td></tr>
+        <tr><td>Post-Launch Support</td><td>30 Days Free Maintenance</td></tr>
+        <tr><td>Mobile Responsive</td><td>Yes — Fully Optimized</td></tr>
+        <tr><td>Content Editable</td><td>Yes — No Coding Required</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══════════ PAGE 3: ABOUT & PROJECT UNDERSTANDING ══════════ -->
+  <div class="doc-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h3>Summit Law Firm — Website Proposal</h3>
+        <p>Document Ref: SLF-WEB-2025-001</p>
+      </div>
+      <div class="page-header-right">
+        Sections 2–3 <span class="page-num">3</span>
+      </div>
+    </div>
+
+    <h2 class="section-heading">2. About the Service Provider</h2>
+    <div class="heading-line"></div>
+
+    <p class="body-text"><strong>[Your Agency/Your Name]</strong> is a professional web design and digital solutions provider with a track record of delivering high-quality websites and digital experiences for law firms, corporates, NGOs, and businesses across Nigeria and beyond.</p>
+
+    <p class="body-text">We specialize in:</p>
+    <ul class="doc-ul">
+      <li>Professional Website Design & Development</li>
+      <li>Brand Identity & Digital Strategy</li>
+      <li>Search Engine Optimization (SEO)</li>
+      <li>Web Hosting & Domain Management</li>
+      <li>Website Maintenance & Support</li>
+      <li>Social Media Integration & Digital Marketing</li>
+    </ul>
+
+    <table class="doc-table" style="margin-top:20px">
+      <thead><tr><th>Detail</th><th>Information</th></tr></thead>
+      <tbody>
+        <tr><td>Service Provider</td><td>[Your Full Name / Agency Name]</td></tr>
+        <tr><td>Contact Email</td><td>[your@email.com]</td></tr>
+        <tr><td>Phone</td><td>[+234 XXX XXX XXXX]</td></tr>
+        <tr><td>Location</td><td>[Your City], Nigeria</td></tr>
+        <tr><td>Registration No.</td><td>[RC Number if applicable / N/A]</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="section-heading" style="margin-top:40px">3. Project Understanding</h2>
+    <div class="heading-line"></div>
+
+    <p class="body-text">Based on our review of Summit Law Firm's current digital footprint and the firm's professional stature, we understand that the project requires:</p>
+
+    <ul class="doc-ul">
+      <li>A <strong>new, professionally designed website</strong> that serves as the firm's primary digital identity</li>
+      <li>A design that conveys <strong>trust, authority, and excellence</strong> — befitting a top-tier Abuja law firm</li>
+      <li>A site that clearly communicates the firm's <strong>practice areas, team, and contact information</strong></li>
+      <li>A <strong>client inquiry and consultation booking system</strong> to generate new business leads</li>
+      <li>A <strong>publications/blog section</strong> to demonstrate legal expertise and improve search visibility</li>
+      <li>A website that is easy to <strong>update and maintain</strong> by non-technical staff</li>
+    </ul>
+
+    <div class="info-box">
+      <p><strong>Our Approach:</strong> We will work closely with Summit Law Firm's designated contact person throughout the project to ensure all content, imagery, and design decisions accurately reflect the firm's brand, vision, and goals.</p>
+    </div>
+  </div>
+
+  <!-- ══════════ PAGE 4: SCOPE OF WORK ══════════ -->
+  <div class="doc-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h3>Summit Law Firm — Website Proposal</h3>
+        <p>Document Ref: SLF-WEB-2025-001</p>
+      </div>
+      <div class="page-header-right">
+        Section 4 — Scope of Work <span class="page-num">4</span>
+      </div>
+    </div>
+
+    <h2 class="section-heading">4. Scope of Work & Deliverables</h2>
+    <div class="heading-line"></div>
+
+    <p class="body-text">The following constitutes the complete agreed scope of work for the Summit Law Firm website project. Any feature or service not listed herein shall be considered outside scope and may attract additional charges.</p>
+
+    <h3 class="sub-heading">4.1 Website Pages</h3>
+    <table class="doc-table">
+      <thead>
+        <tr><th>#</th><th>Page</th><th>Key Content/Features</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Home Page</td>
+          <td>Hero section, statistics, services overview, testimonials, CTA banner</td>
+          <td><span class="tag tag-green">Included</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>About Us</td>
+          <td>Firm history, mission, vision, values, key stats</td>
+          <td><span class="tag tag-green">Included</span></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Practice Areas</td>
+          <td>8 practice areas with descriptions and sub-services</td>
+          <td><span class="tag tag-green">Included</span></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Our Team</td>
+          <td>Attorney profiles, roles, bios, social links</td>
+          <td><span class="tag tag-green">Included</span></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Publications / Blog</td>
+          <td>Legal articles, firm news, categories</td>
+          <td><span class="tag tag-green">Included</span></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Contact Us</td>
+          <td>Inquiry form, office details, map, social links</td>
+          <td><span class="tag tag-green">Included</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-heading">4.2 Features & Functionality</h3>
+    <table class="doc-table">
+      <thead>
+        <tr><th>Feature</th><th>Description</th><th>Included</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Mobile Responsive Design</td><td>Fully optimized for all screen sizes and devices</td><td><span class="tag tag-green">✓ Yes</span></td></tr>
+        <tr><td>SEO Basic Setup</td><td>Meta tags, title tags, page descriptions, image alt text</td><td><span class="tag tag-green">✓ Yes</span></td></tr>
+        <tr><td>Contact/Inquiry Form</td><td>Functional form with email notification</td><td><span class="tag tag-green">✓ Yes</span></td></tr>
+        <tr><td>Google Map Integration</td><td>Embedded map showing firm's Abuja location</td><td><span class="tag tag-green">✓ Yes</span></td></tr>
+        <tr><td>Social Media Links</td><td>Facebook, LinkedIn, Twitter, Instagram integration</td><td><span class="tag tag-green">✓ Yes</span></td></tr>
+        <tr><td>In-Browser Content Editing</td><td>Click-to-edit functionality for non-technical updates</td><td><span class="tag tag-green">✓ Yes</span></td></tr>
+        <tr><td>SSL Certificate Setup</td><td>Secure HTTPS for the website</td><td><span class="tag tag-gold">+ Add-on</span></td></tr>
+        <tr><td>WhatsApp Chat Button</td><td>Floating WhatsApp contact button</td><td><span class="tag tag-gold">+ Add-on</span></td></tr>
+        <tr><td>Online Appointment Booking</td><td>Calendar-based consultation booking system</td><td><span class="tag tag-gold">+ Add-on</span></td></tr>
+        <tr><td>Client Portal / Login</td><td>Private client document access portal</td><td><span class="tag tag-gold">+ Add-on</span></td></tr>
+        <tr><td>Live Chat Widget</td><td>Real-time chat integration</td><td><span class="tag tag-gold">+ Add-on</span></td></tr>
+        <tr><td>Domain Registration</td><td>e.g., summitlawfirm.com.ng</td><td><span class="tag tag-gold">+ Add-on</span></td></tr>
+        <tr><td>Web Hosting (Annual)</td><td>Fast and secure web hosting</td><td><span class="tag tag-gold">+ Add-on</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="info-box">
+      <p><strong>Add-On Services:</strong> Features marked as "Add-on" are available at additional cost. Please indicate which add-ons you require so they may be incorporated into the final invoice.</p>
+    </div>
+  </div>
+
+  <!-- ══════════ PAGE 5: TIMELINE ══════════ -->
+  <div class="doc-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h3>Summit Law Firm — Website Proposal</h3>
+        <p>Document Ref: SLF-WEB-2025-001</p>
+      </div>
+      <div class="page-header-right">
+        Section 5 — Timeline <span class="page-num">5</span>
+      </div>
+    </div>
+
+    <h2 class="section-heading">5. Project Timeline</h2>
+    <div class="heading-line"></div>
+
+    <p class="body-text">The following timeline outlines the projected delivery schedule from the date of project commencement (defined as the date the signed agreement and initial deposit are received). All timelines are contingent upon the client's timely provision of required content and approvals.</p>
+
+    <table class="doc-table">
+      <thead>
+        <tr><th>Phase</th><th>Activity</th><th>Duration</th><th>Deliverable</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Phase 1</td>
+          <td><strong>Discovery & Strategy</strong><br/>Kickoff meeting, brief review, site architecture planning</td>
+          <td>Week 1</td>
+          <td>Project Brief & Sitemap</td>
+        </tr>
+        <tr>
+          <td>Phase 2</td>
+          <td><strong>Design Mockups</strong><br/>Homepage and key page designs presented for approval</td>
+          <td>Week 2–3</td>
+          <td>Design Concept (PDF/Figma)</td>
+        </tr>
+        <tr>
+          <td>Phase 3</td>
+          <td><strong>Development</strong><br/>Full website build, all pages, content integration</td>
+          <td>Week 3–5</td>
+          <td>Staging Site (Live Preview Link)</td>
+        </tr>
+        <tr>
+          <td>Phase 4</td>
+          <td><strong>Review & Revisions</strong><br/>Client feedback, changes (up to 3 rounds), testing</td>
+          <td>Week 6</td>
+          <td>Revised & Approved Site</td>
+        </tr>
+        <tr>
+          <td>Phase 5</td>
+          <td><strong>Launch & Handover</strong><br/>Go-live, domain setup, training, documentation</td>
+          <td>Week 7</td>
+          <td>Live Website + Admin Access</td>
+        </tr>
+        <tr class="highlight-row">
+          <td>Post-Launch</td>
+          <td><strong>Support & Maintenance</strong><br/>Bug fixes, minor updates, guidance</td>
+          <td>30 Days</td>
+          <td>Free Post-Launch Support</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warning-box">
+      <p><strong>Important:</strong> Delays caused by the client's failure to provide required content, feedback, or approvals within agreed timeframes may result in a corresponding extension of the project timeline. The Service Provider shall not be held liable for such delays.</p>
+    </div>
+
+    <h3 class="sub-heading">Content Submission Deadline</h3>
+    <p class="body-text">All text content, images, attorney photos, logo files, and any other required materials must be submitted by the client <strong>no later than the end of Week 2</strong> to avoid project delays. Where the client is unable to supply content, our copywriting and photography referral services are available at additional cost.</p>
+  </div>
+
+  <!-- ══════════ PAGE 6: PRICING ══════════ -->
+  <div class="doc-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h3>Summit Law Firm — Website Proposal</h3>
+        <p>Document Ref: SLF-WEB-2025-001</p>
+      </div>
+      <div class="page-header-right">
+        Section 6 — Investment <span class="page-num">6</span>
+      </div>
+    </div>
+
+    <h2 class="section-heading">6. Investment & Pricing</h2>
+    <div class="heading-line"></div>
+
+    <p class="body-text">The following represents the complete investment breakdown for the Summit Law Firm website project. All amounts are quoted in Nigerian Naira (₦) and are valid for <strong>30 days</strong> from the date of this document.</p>
+
+    <h3 class="sub-heading">6.1 Core Package</h3>
+    <table class="doc-table">
+      <thead>
+        <tr><th>Item</th><th>Description</th><th>Amount (₦)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Website Design</td>
+          <td>Custom UI/UX design for all 6 pages, brand-aligned</td>
+          <td class="gold-text">₦ [Amount]</td>
+        </tr>
+        <tr>
+          <td>Website Development</td>
+          <td>Full front-end & back-end development, mobile responsive</td>
+          <td class="gold-text">₦ [Amount]</td>
+        </tr>
+        <tr>
+          <td>Content Integration</td>
+          <td>Integration of client-supplied text, images, and media</td>
+          <td class="gold-text">₦ [Amount]</td>
+        </tr>
+        <tr>
+          <td>SEO Setup</td>
+          <td>Basic on-page SEO, meta tags, Google indexing submission</td>
+          <td class="gold-text">₦ [Amount]</td>
+        </tr>
+        <tr>
+          <td>Testing & QA</td>
+          <td>Cross-browser and cross-device testing</td>
+          <td class="gold-text">₦ [Amount]</td>
+        </tr>
+        <tr>
+          <td>Training & Handover</td>
+          <td>1-hour admin training session + user guide document</td>
+          <td class="gold-text">₦ [Amount]</td>
+        </tr>
+        <tr class="highlight-row">
+          <td>TOTAL</td>
+          <td>Complete Website Package</td>
+          <td>₦ [Total]</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-heading">6.2 Optional Add-On Services</h3>
+    <table class="doc-table">
+      <thead>
+        <tr><th>Add-On</th><th>Annual / One-Off</th><th>Amount (₦)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Domain Registration (.com.ng or .com)</td><td>Annual</td><td class="gold-text">₦ [Amount]</td></tr>
+        <tr><td>Web Hosting (cPanel, 10GB SSD)</td><td>Annual</td><td class="gold-text">₦ [Amount]</td></tr>
+        <tr><td>SSL Certificate</td><td>Annual</td><td class="gold-text">₦ [Amount]</td></tr>
+        <tr><td>Professional Copywriting (per page)</td><td>One-Off</td><td class="gold-text">₦ [Amount]</td></tr>
+        <tr><td>WhatsApp Chat Button Integration</td><td>One-Off</td><td class="gold-text">₦ [Amount]</td></tr>
+        <tr><td>Online Booking / Calendar System</td><td>One-Off</td><td class="gold-text">₦ [Amount]</td></tr>
+        <tr><td>Monthly Website Maintenance</td><td>Monthly</td><td class="gold-text">₦ [Amount]</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-heading">6.3 Payment Schedule</h3>
+    <table class="doc-table">
+      <thead>
+        <tr><th>Milestone</th><th>Percentage</th><th>Trigger</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Initial Deposit</td>
+          <td><strong>50%</strong></td>
+          <td>Due upon signing of this agreement — before project commences</td>
+        </tr>
+        <tr>
+          <td>Second Payment</td>
+          <td><strong>30%</strong></td>
+          <td>Due upon approval of design mockups (Phase 2 completion)</td>
+        </tr>
+        <tr class="highlight-row">
+          <td>Final Payment</td>
+          <td><strong>20%</strong></td>
+          <td>Due before website goes live (Phase 5)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="info-box">
+      <p><strong>Payment Method:</strong> All payments are to be made via bank transfer to the account details provided on the official invoice. Receipts will be issued for all payments. Work shall only commence upon receipt of the initial deposit.</p>
+    </div>
+  </div>
+
+  <!-- ══════════ PAGE 7: CLIENT RESPONSIBILITIES ══════════ -->
+  <div class="doc-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h3>Summit Law Firm — Website Proposal</h3>
+        <p>Document Ref: SLF-WEB-2025-001</p>
+      </div>
+      <div class="page-header-right">
+        Section 7 — Client Responsibilities <span class="page-num">7</span>
+      </div>
+    </div>
+
+    <h2 class="section-heading">7. Client Responsibilities</h2>
+    <div class="heading-line"></div>
+
+    <p class="body-text">The successful and timely delivery of this project requires active participation and cooperation from the Client. The following items are the responsibility of Summit Law Firm and must be provided within the agreed timeframes.</p>
+
+    <h3 class="sub-heading">7.1 Content Requirements</h3>
+    <p class="body-text">The Client is responsible for supplying the following content materials:</p>
+    <ul class="doc-ul">
+      <li>Firm logo in high-resolution format (PNG, SVG, or AI preferred)</li>
+      <li>Brand colors (hex codes) and any existing brand style guide</li>
+      <li>Professional headshots of all attorneys/partners to be featured</li>
+      <li>Attorney biographies and professional credentials</li>
+      <li>Firm overview, history, mission, and vision statements</li>
+      <li>Office address, phone number, email address, and operating hours</li>
+      <li>Practice area descriptions (or approval of Service Provider's drafted copy)</li>
+      <li>Any existing testimonials, case studies, or awards to be featured</li>
+    </ul>
+
+    <h3 class="sub-heading">7.2 Communication & Approvals</h3>
+    <ul class="doc-ul">
+      <li>Designate a single point of contact for all project communication</li>
+      <li>Provide feedback on design mockups within <strong>3 business days</strong> of delivery</li>
+      <li>Respond to all Service Provider correspondence within <strong>48 hours</strong></li>
+      <li>Provide final approval in writing (email or signed form) before launch</li>
+      <li>Attend scheduled review meetings or virtual calls as required</li>
+    </ul>
+
+    <h3 class="sub-heading">7.3 Access & Credentials</h3>
+    <ul class="doc-ul">
+      <li>Provide access to existing domain registrar (if domain is already owned)</li>
+      <li>Provide access to existing hosting account (if applicable)</li>
+      <li>Provide social media login credentials if integration is required</li>
+    </ul>
+
+    <div class="warning-box">
+      <p><strong>Please Note:</strong> Failure to provide required content, approvals, or access within the agreed timeframes shall not constitute a breach by the Service Provider and may result in timeline extensions or additional charges. The Service Provider reserves the right to invoice for idle time caused by client delays exceeding 14 calendar days.</p>
+    </div>
+  </div>
+
+  <!-- ══════════ PAGE 8: TERMS & CONDITIONS ══════════ -->
+  <div class="doc-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h3>Summit Law Firm — Website Proposal</h3>
+        <p>Document Ref: SLF-WEB-2025-001</p>
+      </div>
+      <div class="page-header-right">
+        Section 8 — Terms & Conditions <span class="page-num">8</span>
+      </div>
+    </div>
+
+    <h2 class="section-heading">8. Terms & Conditions</h2>
+    <div class="heading-line"></div>
+
+    <p class="body-text">The following Terms and Conditions ("Terms") govern the relationship between <strong>[Your Name / Agency Name]</strong> ("Service Provider") and <strong>Summit Law Firm</strong> ("Client") with respect to the website development services described in this proposal. By signing this agreement, both parties agree to be bound by these Terms.</p>
+
+    <h4 class="item-heading">8.1 Commencement of Work</h4>
+    <p class="body-text">Work shall not commence until this agreement has been signed by both parties and the initial deposit (50% of the total agreed fee) has been received by the Service Provider. The project start date shall be defined as the date on which both conditions are fulfilled.</p>
+
+    <h4 class="item-heading">8.2 Revisions & Change Requests</h4>
+    <p class="body-text">This proposal includes <strong>three (3) rounds of revisions</strong>. A revision round is defined as a single consolidated set of feedback submitted in writing. Additional revision rounds beyond the three included shall be billed at <strong>₦[Rate] per round</strong>. Requests that constitute a change to the original agreed scope of work shall be treated as new work and quoted separately.</p>
+
+    <h4 class="item-heading">8.3 Cancellation Policy</h4>
+    <p class="body-text">Either party may terminate this agreement with <strong>14 days written notice</strong>. In the event of cancellation:</p>
+    <ul class="doc-ul">
+      <li>If cancelled by the Client before design commences: <strong>50% of the deposit</strong> shall be refunded</li>
+      <li>If cancelled after design has commenced but before development: <strong>no refund</strong> of deposit</li>
+      <li>If cancelled during or after development: <strong>full remaining balance</strong> for work completed shall be due</li>
+      <li>If cancelled by the Service Provider: all payments received shall be refunded in full within 14 days</li>
+    </ul>
+
+    <h4 class="item-heading">8.4 Late Payment</h4>
+    <p class="body-text">Payments not received by the agreed due dates may result in the suspension of project work. The Service Provider reserves the right to charge a late payment fee of <strong>5% of the outstanding balance per week</strong> for invoices unpaid beyond 7 days of the due date. The website will not be launched until all outstanding balances are settled in full.</p>
+
+    <h4 class="item-heading">8.5 Website Launch Holdback</h4>
+    <p class="body-text">The live website, including all source files, admin login credentials, and associated assets, shall remain the property of the Service Provider until the final payment (100% of the total agreed fee) has been received. No files or credentials will be released prior to full payment.</p>
+
+    <h4 class="item-heading">8.6 Third-Party Services</h4>
+    <p class="body-text">The website may incorporate third-party services such as Google Maps, social media widgets, email marketing tools, or payment gateways. The Client acknowledges that these third-party services are governed by their own terms of service, and the Service Provider shall not be liable for any interruption, data loss, or malfunction attributable to third-party platforms.</p>
+  </div>
+
+  <!-- ══════════ PAGE 9: IP, CONFIDENTIALITY, WARRANTY ══════════ -->
+  <div class="doc-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h3>Summit Law Firm — Website Proposal</h3>
+        <p>Document Ref: SLF-WEB-2025-001</p>
+      </div>
+      <div class="page-header-right">
+        Sections 9–12 <span class="page-num">9</span>
+      </div>
+    </div>
+
+    <h2 class="section-heading">9. Intellectual Property Rights</h2>
+    <div class="heading-line"></div>
+
+    <p class="body-text">Upon receipt of full and final payment, the following intellectual property rights shall be transferred to the Client:</p>
+    <ul class="doc-ul">
+      <li>Full ownership of all custom design assets created for this project</li>
+      <li>Full ownership of all website code and content developed for this project</li>
+      <li>All source files, including design files and development files</li>
+    </ul>
+
+    <p class="body-text">The Client acknowledges that:</p>
+    <ul class="doc-ul">
+      <li>Any third-party assets (fonts, stock images, plugins) retain their original licensing terms</li>
+      <li>The Service Provider retains the right to <strong>display this project in their portfolio</strong> unless the Client formally objects in writing within 14 days of launch</li>
+      <li>All content (text, images, logos) supplied by the Client remains the intellectual property of the Client</li>
+    </ul>
+
+    <h2 class="section-heading" style="margin-top:36px">10. Confidentiality</h2>
+    <div class="heading-line"></div>
+
+    <p class="body-text">Both parties agree to maintain strict confidentiality regarding any proprietary, sensitive, or business-critical information shared during the course of this engagement. The Service Provider shall not disclose any confidential information about the Client's firm, business strategy, client base, or internal affairs to any third party without prior written consent from the Client.</p>
+
+    <p class="body-text">This confidentiality obligation shall remain in force for a period of <strong>three (3) years</strong> following the termination or completion of this agreement.</p>
+
+    <h2 class="section-heading" style="margin-top:36px">11. Warranty & Post-Launch Support</h2>
+    <div class="heading-line"></div>
+
+    <table class="doc-table">
+      <thead>
+        <tr><th>Support Type</th><th>Duration</th><th>Coverage</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Free Bug Fix Warranty</td>
+          <td>30 Days from Launch</td>
+          <td>Any technical bugs or errors attributable to the development work</td>
+        </tr>
+        <tr>
+          <td>Free Minor Updates</td>
+          <td>30 Days from Launch</td>
+          <td>Text changes, image swaps, minor layout adjustments</td>
+        </tr>
+        <tr>
+          <td>Paid Maintenance Plan</td>
+          <td>Monthly (Optional)</td>
+          <td>Ongoing updates, backups, security monitoring, plugin updates</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="body-text">The warranty does not cover issues arising from: unauthorized modifications by the Client or third parties; hosting/server-related issues; third-party plugin conflicts after the warranty period; or misuse of the content management system.</p>
+
+    <h2 class="section-heading" style="margin-top:36px">12. Dispute Resolution</h2>
+    <div class="heading-line"></div>
+
+    <p class="body-text">In the event of any dispute, claim, or controversy arising out of or in connection with this agreement, both parties agree to first attempt resolution through <strong>good faith negotiation</strong> within 14 days of the dispute being raised in writing.</p>
+
+    <p class="body-text">If negotiation fails, the dispute shall be referred to a mutually agreed-upon mediator. If mediation fails, the matter shall be submitted to binding arbitration in accordance with the <strong>Arbitration and Conciliation Act, Nigeria</strong>. The seat of arbitration shall be <strong>Abuja, Federal Capital Territory, Nigeria</strong>.</p>
+
+    <p class="body-text">This agreement shall be governed by and construed in accordance with the <strong>laws of the Federal Republic of Nigeria</strong>.</p>
+
+    <div class="info-box">
+      <p><strong>Governing Law:</strong> This agreement is governed by Nigerian law. Any legal proceedings arising from this agreement shall be conducted within the jurisdiction of courts in the Federal Capital Territory, Abuja.</p>
+    </div>
+  </div>
+
+  <!-- ══════════ PAGE 10: SIGNATURE PAGE ══════════ -->
+  <div class="doc-page">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h3>Summit Law Firm — Website Proposal</h3>
+        <p>Document Ref: SLF-WEB-2025-001</p>
+      </div>
+      <div class="page-header-right">
+        Section 13 — Agreement & Signatures <span class="page-num">10</span>
+      </div>
+    </div>
+
+    <h2 class="section-heading">13. Acceptance & Agreement</h2>
+    <div class="heading-line"></div>
+
+    <p class="body-text">By signing below, both parties acknowledge that they have read, understood, and agree to be bound by all the terms and conditions set forth in this document. This agreement, once signed by both parties, constitutes a legally binding contract between the Service Provider and the Client.</p>
+
+    <table class="doc-table" style="margin: 30px 0;">
+      <thead>
+        <tr><th>Item</th><th>Detail</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Project Title</td><td>Summit Law Firm — Professional Website Development</td></tr>
+        <tr><td>Document Reference</td><td>SLF-WEB-2025-001</td></tr>
+        <tr><td>Total Project Investment</td><td class="gold-text">₦ [Total Amount]</td></tr>
+        <tr><td>Initial Deposit Required</td><td class="gold-text">₦ [50% Amount] — Due on Signing</td></tr>
+        <tr><td>Estimated Start Date</td><td>[To be completed on signing]</td></tr>
+        <tr><td>Estimated Launch Date</td><td>[Approximately 7 weeks from start]</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sig-grid">
+      <div class="sig-block">
+        <h4>Service Provider</h4>
+        <div class="sig-line">
+          <p>[Your Full Name]</p>
+          <span>[Your Agency Name]</span>
+        </div>
+        <div class="sig-date-line">
+          <p>Signature: ________________________________</p>
+        </div>
+        <div class="sig-date-line">
+          <p>Date: ____________________________________</p>
+        </div>
+        <div class="sig-date-line">
+          <p>Phone: ___________________________________</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4>Client — Summit Law Firm</h4>
+        <div class="sig-line">
+          <p>[Authorized Signatory Name]</p>
+          <span>Managing Partner / Authorized Representative</span>
+        </div>
+        <div class="sig-date-line">
+          <p>Signature: ________________________________</p>
+        </div>
+        <div class="sig-date-line">
+          <p>Date: ____________________________________</p>
+        </div>
+        <div class="sig-date-line">
+          <p>Stamp/Seal: _______________________________</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="warning-box" style="margin-top:40px">
+      <p><strong>Before Signing:</strong> Please ensure you have read all 13 sections of this document. If you have any questions or require any amendments, please contact us before signing. Once executed by both parties, this document becomes legally binding.</p>
+    </div>
+
+    <div style="margin-top:40px;padding:24px;background:#f9f7f3;border-radius:6px;border:1px solid #e0d9cc;text-align:center">
+      <p style="font-size:10px;color:#888;letter-spacing:0.5px;line-height:1.8">This document was prepared exclusively for <strong>Summit Law Firm, Abuja, Nigeria</strong>.<br/>
+      Document Reference: <strong>SLF-WEB-2025-001</strong> | Version 1.0 | April 2025<br/>
+      Prepared by: <strong>[Your Name / Agency Name]</strong> | Valid for 30 days from date of issue.</p>
+    </div>
+  </div>
+
+  <!-- ── DOCUMENT FOOTER ── -->
+  <div class="doc-footer">
+    <p>© 2025 <span>[Your Agency Name]</span>. Confidential — Prepared for Summit Law Firm, Abuja, Nigeria.</p>
+    <p>Ref: <span>SLF-WEB-2025-001</span> | Version 1.0</p>
+  </div>
+
+</div>
+
+<script>
+function downloadDoc() {
+  const content = document.getElementById('docContent').innerHTML;
+  const styles = Array.from(document.querySelectorAll('style')).map(s => s.outerHTML).join('');
+  const links = Array.from(document.querySelectorAll('link')).map(l => l.outerHTML).join('');
+
+  const fullHTML = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8"/>
+      <title>Summit Law Firm — Website Proposal & Terms</title>
+      ${links}
+      ${styles}
+      <style>
+        body { background: white; margin: 0; padding: 0; }
+        .toolbar { display: none; }
+        .doc-wrapper { max-width: 100%; margin: 0; box-shadow: none; }
+      </style>
+    </head>
+    <body>
+      <div class="doc-wrapper" id="docContent">${content}</div>
+    </body>
+    </html>
+  `;
+
+  const blob = new Blob(['\ufeff', fullHTML], {
+    type: 'application/msword'
+  });
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Summit_Law_Firm_Website_Proposal_&_Terms_2025.doc';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>
